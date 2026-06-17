@@ -1,0 +1,106 @@
+table cust_incc
+	lineageTag: 3164173c-4c4d-402d-afb3-005481a0b70c
+	sourceLineageTag: [sil].[cust_incc]
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1bc779c4-ef7d-43e1-be71-4179ae577a74
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 455220f9-a0e5-426d-af09-b4a2a3e3b044
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ed3f0671-a68c-414f-aefa-73244abc3a42
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 718ba434-96fa-4502-8fda-57427b8ec5bb
+		sourceLineageTag: Segment
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: e49f808d-47af-44fa-9a2b-f3288f49ac38
+		sourceLineageTag: LastModifiedDate
+		summarizeBy: none
+		sourceColumn: LastModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column __filepath__
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 314866c5-2617-4565-a075-84e26e46322c
+		sourceLineageTag: __filepath__
+		summarizeBy: none
+		sourceColumn: __filepath__
+
+		annotation SummarizationSetBy = Automatic
+
+	column __corrupt__
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b7a4cfcd-a949-4037-b205-628e45ecd06c
+		sourceLineageTag: __corrupt__
+		summarizeBy: none
+		sourceColumn: __corrupt__
+
+		annotation SummarizationSetBy = Automatic
+
+	column __ingestion_timestamp__
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 8c234070-479c-48d2-bdef-d5ed40442a70
+		sourceLineageTag: __ingestion_timestamp__
+		summarizeBy: none
+		sourceColumn: __ingestion_timestamp__
+
+		annotation SummarizationSetBy = Automatic
+
+	column City2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 978f5389-027a-4eba-9c70-addcec956c1a
+		sourceLineageTag: City2
+		summarizeBy: none
+		sourceColumn: City2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cust_incc = entity
+		mode: directLake
+		source
+			entityName: cust_incc
+			schemaName: sil
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

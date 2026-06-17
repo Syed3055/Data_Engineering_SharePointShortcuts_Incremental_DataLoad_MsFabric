@@ -1,0 +1,9 @@
+relationship 768df3c4-a9a5-cb74-4dfe-9f1845417c29
+	crossFilteringBehavior: bothDirections
+	fromColumn: sales_incc.CustomerID
+	toColumn: cust_incc.CustomerID
+
+relationship 98441175-27a5-57e5-c00e-466219d39ae0
+	fromColumn: pro_incc.ProductID
+	toColumn: sales_incc.ProductID
+

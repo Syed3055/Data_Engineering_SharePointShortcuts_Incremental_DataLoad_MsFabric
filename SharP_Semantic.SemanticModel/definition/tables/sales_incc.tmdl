@@ -1,0 +1,162 @@
+table sales_incc
+	lineageTag: b2ebf515-ab12-408d-a6ae-ea97a493a9ff
+	sourceLineageTag: [sil].[sales_incc]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f88a5e9b-fce8-4f8a-a085-35a01eb89363
+		sourceLineageTag: ProductID
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1d646527-36e3-4630-9f3c-c8ccbffce31d
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5bf256fb-a9d8-4d94-96b9-a26aecb2b2e3
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5643efb0-0f34-4483-9d1c-9201703458fe
+		sourceLineageTag: Price
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 9c4f1e17-ceca-4009-96de-3f5a64cd680b
+		sourceLineageTag: LastModifiedDate
+		summarizeBy: none
+		sourceColumn: LastModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column __filepath__
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ade71591-fb4b-45ef-9edb-7b60f79d2573
+		sourceLineageTag: __filepath__
+		summarizeBy: none
+		sourceColumn: __filepath__
+
+		annotation SummarizationSetBy = Automatic
+
+	column __corrupt__
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 65028b8b-86d0-4cf4-ae40-a343d70ce88e
+		sourceLineageTag: __corrupt__
+		summarizeBy: none
+		sourceColumn: __corrupt__
+
+		annotation SummarizationSetBy = Automatic
+
+	column __ingestion_timestamp__
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: f0a6c4d5-dd4f-4239-aeda-d1f55abe7924
+		sourceLineageTag: __ingestion_timestamp__
+		summarizeBy: none
+		sourceColumn: __ingestion_timestamp__
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 33e93e49-8d2c-4494-a6f0-da1e167094ef
+		sourceLineageTag: Category2
+		summarizeBy: none
+		sourceColumn: Category2
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f4f94944-04de-41ab-b13e-608997bac33c
+		sourceLineageTag: SaleID
+		summarizeBy: count
+		sourceColumn: SaleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e0c8db00-993e-4e83-847b-d2be408744e7
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 34aaaf27-9fcf-43a8-ae93-6e45ab9d6f79
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ce325240-39d8-4023-88d6-b144c56eb6d7
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: a08f5157-3a8e-45ec-9f59-acd92a933aa2
+		sourceLineageTag: SaleDate
+		summarizeBy: none
+		sourceColumn: SaleDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sales_incc = entity
+		mode: directLake
+		source
+			entityName: sales_incc
+			schemaName: sil
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

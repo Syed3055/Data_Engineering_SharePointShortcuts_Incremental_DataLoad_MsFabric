@@ -1,0 +1,107 @@
+table pro_incc
+	lineageTag: a4dfce64-13cb-4088-8b50-05951ec88300
+	sourceLineageTag: [sil].[pro_incc]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e496db1f-9de8-4ab0-99ff-dcda8f509e72
+		sourceLineageTag: ProductID
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e6227f6f-8aed-4457-8969-93ea5b507735
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e2c7d164-ce8d-4161-b780-9e3ad4d2d84a
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3d2c86c7-e80a-471c-9e50-64a34a0065ae
+		sourceLineageTag: Price
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: ddbcea3e-c593-4881-9907-476d6fd64ec9
+		sourceLineageTag: LastModifiedDate
+		summarizeBy: none
+		sourceColumn: LastModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column __filepath__
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: eb290c15-2f56-445f-a06d-f90b81df8c70
+		sourceLineageTag: __filepath__
+		summarizeBy: none
+		sourceColumn: __filepath__
+
+		annotation SummarizationSetBy = Automatic
+
+	column __corrupt__
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c04894fc-1d1f-460b-84c8-5f8ab3c0272a
+		sourceLineageTag: __corrupt__
+		summarizeBy: none
+		sourceColumn: __corrupt__
+
+		annotation SummarizationSetBy = Automatic
+
+	column __ingestion_timestamp__
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: c9b1c902-4e2e-4ea0-aec2-25f4bae04c09
+		sourceLineageTag: __ingestion_timestamp__
+		summarizeBy: none
+		sourceColumn: __ingestion_timestamp__
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 97dfed32-39e0-495b-b75b-d0a30a952a7f
+		sourceLineageTag: ProductName2
+		summarizeBy: none
+		sourceColumn: ProductName2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pro_incc = entity
+		mode: directLake
+		source
+			entityName: pro_incc
+			schemaName: sil
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
